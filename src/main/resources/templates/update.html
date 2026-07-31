@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Update Employee</h2>
+
+<form id="updateForm">
+
+    Id:
+    <input type="number" id="uid"><br><br>
+
+    Name:
+    <input type="text" id="uname"><br><br>
+
+    Email:
+    <input type="email" id="uemail"><br><br>
+
+    Age:
+    <input type="number" id="uage"><br><br>
+
+    Salary:
+    <input type="number" id="usalary"><br><br>
+
+    <button type="submit">Update Employee</button>
+
+</form>
+
+<script>
+
+document.getElementById("updateForm").addEventListener("submit",updateEmployee);
+
+function updateEmployee(event){
+
+    event.preventDefault();
+
+    let id=document.getElementById("uid").value;
+
+    let employee={
+
+        name:document.getElementById("uname").value,
+        email:document.getElementById("uemail").value,
+        age:document.getElementById("uage").value,
+        salary:document.getElementById("usalary").value
+
+    };
+
+    fetch("http://localhost:8081/employees/"+id,{
+
+        method:"PUT",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(employee)
+
+    })
+
+    .then(response=>response.json())
+
+    .then(data=>{
+
+        alert("Employee Updated Successfully");
+
+        console.log(data);
+
+    })
+
+    .catch(error=>console.log(error));
+
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        
+    <h2>Add Employee</h2>
+<form id="addForm">
+    Name:
+    <input type="text" id="name"><br><br>
+    Email:
+    <input type="email" id="email"><br><br>
+    Age:
+    <input type="number" id="age"><br><br>
+    Salary:
+    <input type="number" id="salary"><br><br>
+    <button>type="submit>Add Employee</button>
+</form>
+<script>
+documented.getElementById("addForm").addEventListener("submit",addEmployee)
+function addEmployee(event){
+
+    event.preventDefault();
+
+    let employee={
+    name:document.getElementById("name").value,
+    email:document.getElementById("email").value,
+    age:document.getElementById("age").value,
+    salary:document.getElementById("salary").value
+  };
+  fetch("http://localhost:8081/employees" ,{
+    method:"POST",
+    headers:{
+        "Content-Type":"application/json",
+    },
+    body:JSON.stringify(employee)
+  })
+  .then(response=>response.json())
+  .then(data=>console.log(data)) 
+
+}
+</script>
+</body>

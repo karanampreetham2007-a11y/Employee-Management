@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.buttons button{
+    width:30%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+}
+
+.addBtn{
+    background:#28a745;
+}
+
+.updateBtn{
+    background:#007bff;
+}
+
+.deleteBtn{
+    background:#dc3545;
+}
+
+.form-section{
+    display:none;
+}
+
+.form-section.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0 15px;
+}
+
+.submitBtn{
+    width:100%;
+    padding:12px;
+    background:#333;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.submitBtn:hover{
+    background:black;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Employee Management</h1>
+
+<div class="buttons">
+
+<button class="addBtn" onclick="window.location.href='add.html'">
+Add
+</button>
+
+<button class="updateBtn" onclick="window.location.href='update.html'">
+Update
+</button>
+
+<button class="deleteBtn" onclick="window.location.href='delete.html'">
+Delete
+</button>
+
+<button class="viewBtn" onclick="window.location.href='view.html'">
+View
+</button>
+
+</div>
+
+<!-- ADD FORM -->
+
+<div id="add" class="form-section active">
+
+<h2>Add Employee</h2>
+
+<form id="addForm">
+
+<input type="text" id="name" placeholder="Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="number" id="age" placeholder="Age" required>
+
+<input type="number" id="salary" placeholder="Salary" required>
+
+<button type="submit" class="submitBtn">
+Add Employee
+</button>
+
+</form>
+
+</div>
+
+<!-- UPDATE FORM -->
+
+<div id="update" class="form-section">
+
+<h2>Update Employee</h2>
+
+<form id="updateForm">
+
+<input type="number" id="uid" placeholder="Employee Id" required>
+
+<input type="text" id="uname" placeholder="Name" required>
+
+<input type="email" id="uemail" placeholder="Email" required>
+
+<input type="number" id="uage" placeholder="Age" required>
+
+<input type="number" id="usalary" placeholder="Salary" required>
+
+<button type="submit" class="submitBtn">
+Update Employee
+</button>
+
+</form>
+
+</div>
+
+<!-- DELETE FORM -->
+
+<div id="delete" class="form-section">
+
+<h2>Delete Employee</h2>
+
+<form id="deleteForm">
+
+<input type="number" id="deleteId" placeholder="Employee Id" required>
+
+<button type="submit" class="submitBtn">
+Delete Employee
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function showForm(form){
+
+document.querySelectorAll(".form-section").forEach(section=>{
+section.classList.remove("active");
+});
+
+document.getElementById(form).classList.add("active");
+
+}
+
+// ADD
+
+document.getElementById("addForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let employee={
+
+name:document.getElementById("name").value,
+email:document.getElementById("email").value,
+age:document.getElementById("age").value,
+salary:document.getElementById("salary").value
+
+};
+
+fetch("http://localhost:8081/employees",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(employee)
+
+})
+
+.then(response=>response.json())
+
+.then(data=>{
+
+alert("Employee Added Successfully");
+
+document.getElementById("addForm").reset();
+
+console.log(data);
+
+})
+
+.catch(error=>console.log(error));
+
+});
+
+
+// UPDATE
+
+document.getElementById("updateForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let id=document.getElementById("uid").value;
+
+let employee={
+
+name:document.getElementById("uname").value,
+email:document.getElementById("uemail").value,
+age:document.getElementById("uage").value,
+salary:document.getElementById("usalary").value
+
+};
+
+fetch("http://localhost:8081/employees/"+id,{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(employee)
+
+})
+
+.then(response=>response.json())
+
+.then(data=>{
+
+alert("Employee Updated Successfully");
+
+document.getElementById("updateForm").reset();
+
+console.log(data);
+
+})
+
+.catch(error=>console.log(error));
+
+});
+
+
+// DELETE
+
+document.getElementById("deleteForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let id=document.getElementById("deleteId").value;
+
+fetch("http://localhost:8081/employees/"+id,{
+
+method:"DELETE"
+
+})
+
+.then(()=>{
+
+alert("Employee Deleted Successfully");
+
+document.getElementById("deleteForm").reset();
+
+})
+
+.catch(error=>console.log(error));
+
+});
+
+</script>
+
+</body>
+</html>

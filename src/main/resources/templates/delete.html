@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Delete Employee</h2>
+
+<form id="deleteForm">
+
+    Employee Id:
+
+    <input type="number" id="deleteId">
+
+    <button type="submit">Delete</button>
+
+</form>
+
+<script>
+
+document.getElementById("deleteForm").addEventListener("submit",deleteEmployee);
+
+function deleteEmployee(event){
+
+    event.preventDefault();
+
+    let id=document.getElementById("deleteId").value;
+
+    fetch("http://localhost:8081/employees/"+id,{
+
+        method:"DELETE"
+
+    })
+
+    .then(()=>{
+
+        alert("Employee Deleted Successfully");
+
+    })
+
+    .catch(error=>console.log(error));
+
+}
+
+</script>
+</body>
+</html>
